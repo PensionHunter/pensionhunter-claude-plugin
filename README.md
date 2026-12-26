@@ -1,6 +1,6 @@
-# PensionHunter MCP server
+# PensionHunter
 
-PensionHunter identifies pensions people may have left in countries they worked in. Our MCP server is remote and read-only (the one exception, `create_order_link`, opens a checkout only when the person asks to order), needs no account and no sign-in, and runs nothing on your computer. It is served over streamable HTTP at https://mcp.pensionhunter.ai and is listed in the MCP Registry as `ai.pensionhunter/pensionhunter`. Any MCP client that supports remote HTTP servers can use it. Every fact it returns carries its source and the date we read it.
+PensionHunter identifies pensions people may have left in countries they worked in. Our MCP server is remote and read-only (the one exception, `create_order_link`, opens a checkout only when the person asks to order), needs no account and no sign-in, and runs nothing on your computer. Every fact it returns carries its source and the date we read it.
 
 ## Tools
 
@@ -16,42 +16,15 @@ And one tool that is not read-only:
 
 **Answers in 24 languages.** Every tool takes an optional `language` (an ISO 639-1 code such as fr, de, ja or pt-BR). Our own sentences then come back in that language from committed tables, marked as translations of our own wording with review recommended. Facts, numbers, dates and authority answers stay exactly as stored, in English or the language of the source.
 
-## Use in VS Code / GitHub Copilot
-
-Add this to `.vscode/mcp.json` in your workspace, or to your user profile configuration (run **MCP: Open User Configuration**):
-
-```json
-{
-  "servers": {
-    "pensionhunter": {
-      "type": "http",
-      "url": "https://mcp.pensionhunter.ai"
-    }
-  }
-}
-```
-
-You can also run **MCP: Add Server**, choose HTTP and enter `https://mcp.pensionhunter.ai`. The tools then appear in Copilot Chat in agent mode.
-
-**Other clients** (Cursor, Windsurf and the like): add a remote HTTP MCP server named `pensionhunter` with the URL `https://mcp.pensionhunter.ai`. No headers or keys are needed.
-
 ## Use in Claude
 
-This repository is also a Claude plugin. It adds the same server, together with the `pensionhunter` skill, which tells Claude when the server fits, which tool to call, what to send, and how to present results: every fact with its source and read date, no financial advice, no personal amounts, the order link offered once, exactly as the tool returns it, and `create_order_link` only when the person asks to order.
+This repository is a Claude plugin. It adds the PensionHunter connector together with the `pensionhunter` skill, which tells Claude when the connector fits, which tool to call, what to send, and how to present results: every fact with its source and read date, no financial advice, no personal amounts, the order link offered once, exactly as the tool returns it, and `create_order_link` only when the person asks to order.
 
-**In claude.ai, the Claude desktop app or Cowork.** Open Customize, then Plugins, find PensionHunter in Discover, and select Add. Then open the plugin's Connectors tab and add the PensionHunter connector. It needs no sign-in.
+In claude.ai or the Claude desktop app, open Customize, then Plugins, find PensionHunter in Discover, and select Add. Then open the plugin's Connectors tab and connect PensionHunter. It needs no sign-in.
 
-**In Claude Code.** A plugin added on claude.ai syncs to Claude Code when you sign in with the same account; run `/reload-plugins` to load it. If you have a copy of this plugin folder, you can also load it for one session:
+## Use in other apps
 
-```bash
-claude --plugin-dir ./claude-plugin
-```
-
-**The connector on its own.** You can also add only the connector, without the skill:
-
-```bash
-claude mcp add --transport http pensionhunter https://mcp.pensionhunter.ai
-```
+Setup for other apps is on our connector page: https://pensionhunter.ai/mcp
 
 ## Example prompts
 

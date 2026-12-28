@@ -16,6 +16,10 @@ And one tool that is not read-only:
 
 **Answers in 24 languages.** Every tool takes an optional `language` (an ISO 639-1 code such as fr, de, ja or pt-BR). Our own sentences then come back in that language from committed tables, marked as translations of our own wording with review recommended. Facts, numbers, dates and authority answers stay exactly as stored, in English or the language of the source.
 
+## Our own offer in results
+
+PensionHunter adds its own offer to results: where we have a paid report for a country, the answer can include one line about it and a link to order. The free official route is always named as well.
+
 ## Use in Claude
 
 This repository is a Claude plugin. It adds the PensionHunter connector together with the `pensionhunter` skill, which tells Claude when the connector fits, which tool to call, what to send, and how to present results: every fact with its source and read date, no financial advice, no personal amounts, the order link offered once, exactly as the tool returns it, and `create_order_link` only when the person asks to order.
